@@ -207,3 +207,37 @@ Route::get('/practica4/sensoresRMC', function () {
 Route::get('/practica4/graficosRMC', function () {
     return view('practica4.graficosRMC');
 })->name('practica4.graficosRMC');
+
+/*
+|--------------------------------------------------------------------------
+| Práctica 4, Bloque 1 — JavaScript: manejo básico del DOM (Adrián, APM)
+| http://pweb26.test/practica4/basicoAPM
+| Menú: Práctica4 > Básico APM
+|--------------------------------------------------------------------------
+*/
+Route::get('/practica4/basicoAPM', function () {
+    return view('practica4.basicoAPM');
+})->name('practica4.basicoAPM');
+
+/*
+|--------------------------------------------------------------------------
+| Práctica 4, Bloques 2 y 3 — JavaScript: formulario de sensores + AJAX (Adrián, APM)
+| http://pweb26.test/practica4/sensoresAPM
+| Menú: Práctica4 > Sensores APM
+| Los sensores no se pasan a la vista: los pide el JavaScript a la API
+|--------------------------------------------------------------------------
+*/
+Route::get('/practica4/sensoresAPM', function () {
+    return view('practica4.sensoresAPM');
+})->name('practica4.sensoresAPM');
+
+/*
+|--------------------------------------------------------------------------
+| Práctica 4, Bloque 4 — JavaScript: librerías externas / gráficos (Adrián, APM)
+| http://pweb26.test/practica4/graficosAPM
+| Menú: Práctica4 > Gráficos APM
+|--------------------------------------------------------------------------
+*/
+Route::get('/practica4/graficosAPM', function () {
+    return view('practica4.graficosAPM');
+})->name('practica4.graficosAPM');

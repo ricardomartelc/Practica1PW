@@ -241,3 +241,37 @@ Route::get('/practica4/sensoresAPM', function () {
 Route::get('/practica4/graficosAPM', function () {
     return view('practica4.graficosAPM');
 })->name('practica4.graficosAPM');
+
+
+/*
+|--------------------------------------------------------------------------
+| Práctica 4, Bloque 1 — JavaScript: manejo básico del DOM (Rosalinda, RCBA)
+| http://pweb26.test/practica4/basicoRCBA
+| Menú: Práctica4 > Básico RCBA
+|--------------------------------------------------------------------------
+*/
+Route::get('/practica4/basicoRCBA', function () {
+    return view('practica4.basicoRCBA');
+})->name('practica4.basicoRCBA');
+
+/*
+|--------------------------------------------------------------------------
+| Práctica 4, Bloque 2 — JavaScript: manejo de formularios / sensores (Rosalinda, RCBA)
+| http://pweb26.test/practica4/sensoresRCBA
+| Menú: Práctica4 > Sensores RCBA
+|--------------------------------------------------------------------------
+*/
+Route::get('/practica4/sensoresRCBA', function () {
+    return view('practica4.sensoresRCBA');
+})->name('practica4.sensoresRCBA');
+
+/*
+|--------------------------------------------------------------------------
+| Práctica 4, Bloque 4 — JavaScript: librerías externas / gráficos (Rosalinda, RCBA)
+| http://pweb26.test/practica4/graficosRCBA
+| Menú: Práctica4 > Gráficos RCBA
+|--------------------------------------------------------------------------
+*/
+Route::get('/practica4/graficosRCBA', function () {
+    return view('practica4.graficosRCBA');
+})->name('practica4.graficosRCBA');

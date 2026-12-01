@@ -16,6 +16,9 @@
             <a href="{{ route('practica4.basicoAPM') }}">Básico APM</a>
             <a href="{{ route('practica4.sensoresAPM') }}">Sensores APM</a>
             <a href="{{ route('practica4.graficosAPM') }}">Gráficos APM</a>
+            <a href="{{ route('practica4.basicoRCBA') }}">Básico RCBA</a>
+            <a href="{{ route('practica4.sensoresRCBA') }}">Sensores RCBA</a>
+            <a href="{{ route('practica4.graficosRCBA') }}">Gráficos RCBA</a>
         </div>
     </div>
 </nav>

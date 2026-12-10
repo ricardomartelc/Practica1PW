@@ -28,4 +28,10 @@ class Cliente extends Model
     {
         return $this->hasMany(Pedido::class);
     }
+
+    // Práctica 5: ¿este cliente es la misma persona que el vendedor? (mismo NIF o mismo email)
+    public function esElVendedor(Vendedor $vendedor): bool
+    {
+        return $this->nif === $vendedor->nif || $this->email === $vendedor->email;
+    }
 }

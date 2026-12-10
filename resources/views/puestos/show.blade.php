@@ -15,15 +15,20 @@
         <section class="box">
             <h3>Productos del puesto</h3>
             <table class="lines">
-                <tr><th>Producto</th><th class="num">Precio</th><th class="num">Stock</th></tr>
+                <tr><th>Producto</th><th class="num">Precio</th><th class="num">Stock</th><th></th></tr>
                 @forelse ($vendedor->productos as $producto)
                     <tr>
                         <td><a href="{{ route('productos.show', $producto) }}">{{ $producto->nombre }}</a></td>
                         <td class="num">{{ $producto->pivot->precio_b2c }} € / {{ $producto->unidad }}</td>
                         <td class="num">{{ $producto->pivot->stock }}</td>
+                        <td class="num">
+                            @if ($producto->pivot->stock > 0)
+                                @include('carrito.partials.anadir', ['vendedor' => $vendedor, 'producto' => $producto])
+                            @endif
+                        </td>
                     </tr>
                 @empty
-                    <tr><td colspan="3">Este puesto todavía no tiene productos.</td></tr>
+                    <tr><td colspan="4">Este puesto todavía no tiene productos.</td></tr>
                 @endforelse
             </table>
         </section>

@@ -1,9 +1,14 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CarritoController;
+use App\Http\Controllers\CompraController;
 use App\Http\Controllers\GestionPuestoController;
+use App\Http\Controllers\PagoController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\ProductorController;
 use App\Http\Controllers\VendedorController;
+use App\Http\Middleware\ClienteLogueado;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -275,3 +280,50 @@ Route::get('/practica4/sensoresRCBA', function () {
 Route::get('/practica4/graficosRCBA', function () {
     return view('practica4.graficosRCBA');
 })->name('practica4.graficosRCBA');
+
+/*
+|--------------------------------------------------------------------------
+| Práctica 5, Bloque 1 — Páginas legales (enlaces en el footer)
+|--------------------------------------------------------------------------
+*/
+Route::get('/aviso-legal', function () { return view('legal.aviso'); })->name('legal.aviso');
+Route::get('/privacidad', function () { return view('legal.privacidad'); })->name('legal.privacidad');
+Route::get('/cookies', function () { return view('legal.cookies'); })->name('legal.cookies');
+Route::get('/condiciones-de-compra', function () { return view('legal.condiciones'); })->name('legal.condiciones');
+
+/*
+|--------------------------------------------------------------------------
+| Práctica 5 — Login, registro y logout (AuthController, sesión de Laravel)
+|--------------------------------------------------------------------------
+*/
+Route::get('/login', [AuthController::class, 'formLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::get('/registro', [AuthController::class, 'formRegistro'])->name('registro');
+Route::post('/registro', [AuthController::class, 'registro'])->name('registro.post');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+/*
+|--------------------------------------------------------------------------
+| Práctica 5, Bloques 2 y 3 — Carrito, compra y pago (solo clientes con sesión iniciada)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(ClienteLogueado::class)->group(function () {
+    // Carrito (guardado en la sesión)
+    Route::get('/carrito', [CarritoController::class, 'index'])->name('carrito.index');
+    Route::post('/carrito/anadir', [CarritoController::class, 'anadir'])->name('carrito.anadir');
+    Route::put('/carrito/{producto}', [CarritoController::class, 'actualizar'])->name('carrito.actualizar');
+    Route::delete('/carrito/{producto}', [CarritoController::class, 'quitar'])->name('carrito.quitar');
+    Route::delete('/carrito', [CarritoController::class, 'vaciar'])->name('carrito.vaciar');
+
+    // Compra: datos de envío -> resumen -> confirmar (crea el pedido pendiente)
+    Route::get('/compra', [CompraController::class, 'formulario'])->name('compra.formulario');
+    Route::post('/compra', [CompraController::class, 'guardarDatos'])->name('compra.guardar');
+    Route::get('/compra/resumen', [CompraController::class, 'resumen'])->name('compra.resumen');
+    Route::post('/compra/confirmar', [CompraController::class, 'confirmar'])->name('compra.confirmar');
+
+    // Pedido y pago con PayPal
+    Route::get('/pedidos/{pedido}', [PagoController::class, 'show'])->name('pedidos.show');
+    Route::post('/pedidos/{pedido}/pagar', [PagoController::class, 'pagar'])->name('pago.pagar');
+    Route::get('/pedidos/{pedido}/paypal/retorno', [PagoController::class, 'retorno'])->name('pago.retorno');
+    Route::get('/pedidos/{pedido}/paypal/cancelado', [PagoController::class, 'cancelado'])->name('pago.cancelado');
+});

@@ -12,6 +12,7 @@
     @include('miPortal.partials.header')
 
     <main class="container">
+        @include('partials.mensajes')
         @yield('content')
     </main>
 

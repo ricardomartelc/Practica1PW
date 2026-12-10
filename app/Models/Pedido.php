@@ -10,12 +10,15 @@ class Pedido extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ['cliente_id', 'vendedor_id', 'fecha', 'total', 'estado', 'direccion_entrega'];
+    protected $fillable = ['cliente_id', 'vendedor_id', 'fecha', 'total', 'estado', 'direccion_entrega',
+        'estado_pago', 'paypal_id', 'importe_pagado', 'moneda', 'fecha_pago'];
 
     // La fecha se convierte en un objeto fecha y el total en decimal
     protected $casts = [
         'fecha' => 'datetime',
         'total' => 'decimal:2',
+        'importe_pagado' => 'decimal:2',
+        'fecha_pago' => 'datetime',
     ];
 
     // Un pedido pertenece a un cliente y a un vendedor

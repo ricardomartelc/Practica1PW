@@ -657,3 +657,50 @@ a.btn-small {
 a.btn-small:hover {
     color: #ffffff;
 }
+
+/* ==========================================================================
+   Práctica 5 — Carrito, compra, pago y páginas legales
+   ========================================================================== */
+
+/* Pequeño formulario "añadir al carrito" dentro de una tabla */
+.form-anadir {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    margin: 0;
+}
+
+.form-anadir .btn-small {
+    flex: none;
+}
+
+/* Cuadro de aviso para la simulación del pago */
+.simulacion {
+    background: #fff4d6;
+    border: 1px solid #e0c36a;
+    color: #5c4a10;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.85rem;
+    margin: 14px 0;
+}
+
+/* Páginas legales */
+.legal {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px 24px 64px;
+    line-height: 1.6;
+}
+
+.legal h2 {
+    font-size: 1.3rem;
+    margin: 26px 0 8px;
+}
+
+.legal .ejemplo {
+    background: #fff4d6;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+}

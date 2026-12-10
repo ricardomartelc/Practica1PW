@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             ProductoresSeeder::class,
             ProductosSeeder::class,
             VendedoresSeeder::class,
+            TiendaVendedoresSeeder::class, // Práctica 5: productos que vende cada puesto (con precio y stock)
             SensoresSeeder::class,
             PedidosSeeder::class,
             DetallesSeeder::class,

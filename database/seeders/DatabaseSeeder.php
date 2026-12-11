@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             SensoresSeeder::class,
             PedidosSeeder::class,
             DetallesSeeder::class,
+            MensajesSeeder::class, // Práctica 6: mensajes de los muros
         ]);
     }
 }

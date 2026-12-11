@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CarritoController;
 use App\Http\Controllers\CompraController;
 use App\Http\Controllers\GestionPuestoController;
+use App\Http\Controllers\MuroController;
 use App\Http\Controllers\PagoController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\ProductorController;
@@ -327,3 +328,14 @@ Route::middleware(ClienteLogueado::class)->group(function () {
     Route::get('/pedidos/{pedido}/paypal/retorno', [PagoController::class, 'retorno'])->name('pago.retorno');
     Route::get('/pedidos/{pedido}/paypal/cancelado', [PagoController::class, 'cancelado'])->name('pago.cancelado');
 });
+
+/*
+|--------------------------------------------------------------------------
+| Práctica 6 — Muros (MuroController). El control de acceso está en el controlador:
+| visitante -> login; vendedor solo en 'vendedores'; cliente solo en 'usuarios'.
+| GET  /muro/vendedores y /muro/usuarios → ver el muro y formulario
+| POST /muro/vendedores y /muro/usuarios → publicar un mensaje
+|--------------------------------------------------------------------------
+*/
+Route::get('/muro/{muro}', [MuroController::class, 'index'])->where('muro', 'vendedores|usuarios')->name('muro.index');
+Route::post('/muro/{muro}', [MuroController::class, 'store'])->where('muro', 'vendedores|usuarios')->name('muro.store');

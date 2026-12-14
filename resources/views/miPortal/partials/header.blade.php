@@ -6,9 +6,7 @@
     <a href="{{ route('productos.index') }}">Productos</a>
     <a href="{{ route('puestos.index') }}">Puestos</a>
     <a href="{{ route('carrito.index') }}">Carrito ({{ \App\Carrito::unidades() }})</a>
-
-    {{-- Práctica 6: el muro que corresponde al usuario; sin login lleva al login --}}
-    <a href="{{ session('vendedor_id') ? route('muro.index', 'vendedores') : (session('cliente_id') ? route('muro.index', 'usuarios') : route('login')) }}">Muro</a>
+    <a href="{{ route('muro.index') }}">Muro</a>
 
     {{-- Práctica 4: menú desplegable. Cada miembro añade su <a> dentro del <div class="submenu"> --}}
     <div class="desplegable">

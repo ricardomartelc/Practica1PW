@@ -5,62 +5,53 @@ namespace App\Http\Controllers;
 use App\Models\Mensaje;
 use Illuminate\Http\Request;
 
-// Práctica 6: dos muros (vendedores y usuarios). Solo se puede crear y ver mensajes.
+// Práctica 6 — Muro: uno para vendedores y otro para el resto de usuarios (clientes).
+// El muro de cada uno sale de la sesión: si hay vendedor_id es el de vendedores.
 class MuroController extends Controller
 {
-    private $mensajes = [
-        'required' => 'El campo :attribute es obligatorio.',
-        'titulo.max' => 'El título no puede tener más de :max caracteres.',
-        'cuerpo.max' => 'El mensaje no puede tener más de :max caracteres.',
-    ];
-
-    // Comprueba el acceso. Devuelve la redirección si no puede entrar, o null si puede.
-    private function sinAcceso(string $muro)
+    private function muroActual()
     {
-        $esVendedor = session('vendedor_id') !== null;
-        $esCliente = session('cliente_id') !== null;
-
-        if (! $esVendedor && ! $esCliente) {
-            return redirect()->route('login')->with('problema', 'Inicia sesión para ver el muro.');
-        }
-
-        // Cada tipo de usuario solo entra en su muro
-        $suMuro = $esVendedor ? 'vendedores' : 'usuarios';
-        if ($muro !== $suMuro) {
-            return redirect()->route('muro.index', $suMuro)
-                ->with('problema', 'No puedes acceder al muro de ' . $muro . '.');
-        }
-
-        return null;
+        return session('vendedor_id') ? 'vendedores' : 'usuarios';
     }
 
-    public function index(string $muro)
+    private function idUsuario()
     {
-        if ($redireccion = $this->sinAcceso($muro)) {
-            return $redireccion;
-        }
+        return session('vendedor_id') ?? session('cliente_id');
+    }
 
-        $mensajes = Mensaje::where('muro', $muro)->orderByDesc('created_at')->orderByDesc('id')->get();
+    // Ver el muro: formulario arriba y mensajes del más nuevo al más antiguo
+    public function index()
+    {
+        $muro = $this->muroActual();
+
+        $mensajes = Mensaje::with($muro === 'vendedores' ? 'vendedor' : 'cliente')
+            ->where('muro', $muro)
+            ->orderByDesc('fecha')
+            ->orderByDesc('id')
+            ->get();
 
         return view('muro.index', ['muro' => $muro, 'mensajes' => $mensajes]);
     }
 
-    public function store(Request $request, string $muro)
+    // Publicar un mensaje en el muro propio
+    public function store(Request $request)
     {
-        if ($redireccion = $this->sinAcceso($muro)) {
-            return $redireccion;
-        }
-
         $datos = $request->validate([
-            'titulo' => 'required|max:64',
-            'cuerpo' => 'required|max:255',
-        ], $this->mensajes);
+            'titulo' => 'required|string|max:64',
+            'cuerpo' => 'required|string|max:255',
+        ], [
+            'required' => 'El campo :attribute es obligatorio.',
+            'max' => 'El campo :attribute admite como máximo :max caracteres.',
+        ]);
 
-        // El autor sale SIEMPRE de la sesión, nunca del formulario
-        $datos['muro'] = $muro;
-        $datos['user_id'] = $muro === 'vendedores' ? session('vendedor_id') : session('cliente_id');
-        Mensaje::create($datos);
+        Mensaje::create([
+            'muro' => $this->muroActual(),
+            'titulo' => $datos['titulo'],
+            'cuerpo' => $datos['cuerpo'],
+            'user_id' => $this->idUsuario(),
+            'fecha' => now(),
+        ]);
 
-        return redirect()->route('muro.index', $muro)->with('aviso', 'Mensaje publicado.');
+        return redirect()->route('muro.index')->with('aviso', 'Mensaje publicado en el muro.');
     }
 }

@@ -4,20 +4,37 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-// Práctica 6: mensaje publicado en un muro ('vendedores' o 'usuarios').
+// Práctica 6 — Mensaje de un muro (tabla mensajes)
 class Mensaje extends Model
 {
     protected $table = 'mensajes';
 
-    protected $fillable = ['muro', 'user_id', 'titulo', 'cuerpo'];
+    public $timestamps = false;
 
-    // Nombre de quien lo publicó: se busca en vendedores o en clientes según el muro
-    public function nombreAutor(): string
+    protected $fillable = ['muro', 'titulo', 'cuerpo', 'user_id', 'fecha'];
+
+    protected $casts = [
+        'fecha' => 'datetime',
+    ];
+
+    // user_id apunta a vendedores o a clientes según el muro
+    public function vendedor()
+    {
+        return $this->belongsTo(Vendedor::class, 'user_id');
+    }
+
+    public function cliente()
+    {
+        return $this->belongsTo(Cliente::class, 'user_id');
+    }
+
+    // Nombre que se muestra en el muro en lugar del user_id
+    public function nombreAutor()
     {
         if ($this->muro === 'vendedores') {
-            return Vendedor::find($this->user_id)?->nombre_puesto ?? 'Desconocido';
+            return $this->vendedor?->nombre_puesto ?? 'Vendedor eliminado';
         }
 
-        return Cliente::find($this->user_id)?->nombre ?? 'Desconocido';
+        return $this->cliente ? trim($this->cliente->nombre . ' ' . $this->cliente->apellidos) : 'Usuario eliminado';
     }
 }

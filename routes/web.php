@@ -10,6 +10,7 @@ use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\ProductorController;
 use App\Http\Controllers\VendedorController;
 use App\Http\Middleware\ClienteLogueado;
+use App\Http\Middleware\UsuarioLogueado;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -331,11 +332,12 @@ Route::middleware(ClienteLogueado::class)->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| Práctica 6 — Muros (MuroController). El control de acceso está en el controlador:
-| visitante -> login; vendedor solo en 'vendedores'; cliente solo en 'usuarios'.
-| GET  /muro/vendedores y /muro/usuarios → ver el muro y formulario
-| POST /muro/vendedores y /muro/usuarios → publicar un mensaje
+| Práctica 6, Bloque 1 alternativo — Muro (clientes o vendedores con sesión iniciada)
+| GET  /muro → ver el muro que te toca (vendedores o usuarios)
+| POST /muro → publicar un mensaje en ese muro
 |--------------------------------------------------------------------------
 */
-Route::get('/muro/{muro}', [MuroController::class, 'index'])->where('muro', 'vendedores|usuarios')->name('muro.index');
-Route::post('/muro/{muro}', [MuroController::class, 'store'])->where('muro', 'vendedores|usuarios')->name('muro.store');
+Route::middleware(UsuarioLogueado::class)->group(function () {
+    Route::get('/muro', [MuroController::class, 'index'])->name('muro.index');
+    Route::post('/muro', [MuroController::class, 'store'])->name('muro.store');
+});

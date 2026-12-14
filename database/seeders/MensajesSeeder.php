@@ -30,9 +30,12 @@ class MensajesSeeder extends Seeder
 
     private function crear(string $muro, int $userId, string $titulo, string $cuerpo, int $diasAtras): void
     {
-        $mensaje = new Mensaje(['muro' => $muro, 'user_id' => $userId, 'titulo' => $titulo, 'cuerpo' => $cuerpo]);
-        $mensaje->created_at = now()->subDays($diasAtras);
-        $mensaje->updated_at = now()->subDays($diasAtras);
-        $mensaje->save();
+        Mensaje::create([
+            'muro' => $muro,
+            'user_id' => $userId,
+            'titulo' => $titulo,
+            'cuerpo' => $cuerpo,
+            'fecha' => now()->subDays($diasAtras),
+        ]);
     }
 }

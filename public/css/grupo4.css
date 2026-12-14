@@ -443,3 +443,24 @@ footer .footer-legal a:hover {
     background: #f8e9e3;
     color: var(--rust-dark);
 }
+
+/* Práctica 6 — Muro */
+.muro-form,
+.muro-mensaje {
+    max-width: 720px;
+    margin: 0 auto 20px;
+}
+
+.muro-form textarea {
+    font: inherit;
+    resize: vertical;
+}
+
+.muro-mensaje p {
+    margin: 8px 0 0;
+}
+
+.muro-pie {
+    color: var(--muted);
+    font-size: 0.8rem;
+}

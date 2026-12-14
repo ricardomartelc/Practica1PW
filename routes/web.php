@@ -4,11 +4,13 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CarritoController;
 use App\Http\Controllers\CompraController;
 use App\Http\Controllers\GestionPuestoController;
+use App\Http\Controllers\MuroController;
 use App\Http\Controllers\PagoController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\ProductorController;
 use App\Http\Controllers\VendedorController;
 use App\Http\Middleware\ClienteLogueado;
+use App\Http\Middleware\UsuarioLogueado;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -326,4 +328,16 @@ Route::middleware(ClienteLogueado::class)->group(function () {
     Route::post('/pedidos/{pedido}/pagar', [PagoController::class, 'pagar'])->name('pago.pagar');
     Route::get('/pedidos/{pedido}/paypal/retorno', [PagoController::class, 'retorno'])->name('pago.retorno');
     Route::get('/pedidos/{pedido}/paypal/cancelado', [PagoController::class, 'cancelado'])->name('pago.cancelado');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Práctica 6, Bloque 1 alternativo — Muro (clientes o vendedores con sesión iniciada)
+| GET  /muro → ver el muro que te toca (vendedores o usuarios)
+| POST /muro → publicar un mensaje en ese muro
+|--------------------------------------------------------------------------
+*/
+Route::middleware(UsuarioLogueado::class)->group(function () {
+    Route::get('/muro', [MuroController::class, 'index'])->name('muro.index');
+    Route::post('/muro', [MuroController::class, 'store'])->name('muro.store');
 });

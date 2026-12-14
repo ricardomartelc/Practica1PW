@@ -5,6 +5,7 @@
     <a href="{{ route('productos.index') }}">Productos</a>
     <a href="{{ route('puestos.index') }}">Puestos</a>
     <a href="{{ route('carrito.index') }}">Carrito ({{ \App\Carrito::unidades() }})</a>
+    <a href="{{ route('muro.index') }}">Muro</a>
 
     {{-- Práctica 4: menú desplegable. Cada miembro añade su <a> dentro del <div class="submenu"> --}}
     <div class="desplegable">

@@ -11,7 +11,7 @@
         <p>Mensajes de {{ $muro === 'vendedores' ? 'los vendedores' : 'los usuarios registrados' }}</p>
     </header>
 
-    <section class="dash">
+    <section class="dash narrow">
         <section class="box">
             <h3>Publicar un mensaje</h3>
             <form action="{{ route('muro.store', $muro) }}" method="POST">

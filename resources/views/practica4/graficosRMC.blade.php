@@ -18,7 +18,7 @@
 @endpush
 
 @section('content')
-    <header style="text-align: center; padding: 30px 0 10px;">
+    <header class="store-head">
         <h1>Práctica 4 · Gráficos de sensores (RMC)</h1>
         <p>Valor actual de cada sensor frente a sus umbrales mínimo y máximo.</p>
     </header>

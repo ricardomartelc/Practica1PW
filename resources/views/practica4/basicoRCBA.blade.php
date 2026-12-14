@@ -15,7 +15,7 @@
 @endpush
 
 @section('content')
-    <header style="text-align: center; padding: 30px 0 10px;">
+    <header class="store-head">
         <h1>Práctica 4 · JavaScript básico (RCBA)</h1>
         <p>Escribe un texto en text-1 y prueba los tres botones. Para boton3, escribe un color (por ejemplo: lightyellow, pink o #e0f0d8).</p>
     </header>

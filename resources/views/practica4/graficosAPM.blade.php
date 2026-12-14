@@ -17,7 +17,7 @@
 @endpush
 
 @section('content')
-    <header style="text-align: center; padding: 30px 0 10px;">
+    <header class="store-head">
         <h1>Práctica 4 · Monitor de un sensor en directo (APM)</h1>
         <p>Gráfico de líneas que pregunta a la API cada 2 segundos y dibuja el valor del sensor.</p>
     </header>

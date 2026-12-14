@@ -18,7 +18,7 @@
 @endpush
 
 @section('content')
-    <header style="text-align: center; padding: 30px 0 10px;">
+    <header class="store-head">
         <h1>Práctica 4 · Sensores (APM)</h1>
         <p>Simula las llamadas a la API que guarda un nuevo valor de un sensor.</p>
     </header>

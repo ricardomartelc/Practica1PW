@@ -1,4 +1,5 @@
 <nav>
+    <a href="/miPortal" class="brand">Ecodirecto</a>
     <a href="/paginaPersonal/Ricardo">Ricardo</a>
     <a href="/paginaPersonal/Rosalinda">Rosalinda</a>
     <a href="/paginaPersonal/Adrian">Adrián</a>
@@ -28,9 +29,9 @@
     {{-- Zona de usuario: quién está conectado, o enlaces para entrar --}}
     @if (session('nombre_usuario'))
         <span class="nav-user">{{ session('vendedor_id') ? 'Vendedor' : 'Cliente' }}: {{ session('nombre_usuario') }}</span>
-        <form action="{{ route('logout') }}" method="POST" style="margin: 0">
+        <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button type="submit" class="btn-ghost" style="padding: 6px 16px; background: none; cursor: pointer">Salir</button>
+            <button type="submit" class="btn-ghost">Salir</button>
         </form>
     @else
         <a href="{{ route('login') }}" class="nav-user">Entrar</a>

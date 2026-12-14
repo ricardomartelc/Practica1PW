@@ -12,7 +12,7 @@
     </header>
 
     <section class="dash">
-        <section class="box" style="max-width: 520px; margin: 0 auto">
+        <section class="box form-card">
             @if ($errors->any())
                 <p class="error-msg">{{ $errors->first() }}</p>
             @endif

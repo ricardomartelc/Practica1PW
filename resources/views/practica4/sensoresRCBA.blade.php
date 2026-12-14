@@ -20,7 +20,7 @@
 @endpush
 
 @section('content')
-    <header style="text-align: center; padding: 30px 0 10px;">
+    <header class="store-head">
         <h1>Práctica 4 · Sensores (RCBA)</h1>
         <p>Con <b>soloLocal</b> marcado se simulan las llamadas a la API; desmarcado, se guardan en el servidor.</p>
     </header>

@@ -15,7 +15,7 @@
 @endpush
 
 @section('content')
-    <header style="text-align: center; padding: 30px 0 10px;">
+    <header class="store-head">
         {{-- Elemento propio que cambia boton3: el color de este título --}}
         <h1 id="tituloAPM">Práctica 4 · JavaScript básico (APM)</h1>
         <p>Escribe un texto en text-1 y prueba los tres botones. Para boton3, escribe un color (por ejemplo: red, green o #ff6600).</p>

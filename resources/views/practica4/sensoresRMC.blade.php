@@ -23,7 +23,7 @@
 @endpush
 
 @section('content')
-    <header style="text-align: center; padding: 30px 0 10px;">
+    <header class="store-head">
         <h1>Práctica 4 · Sensores (RMC)</h1>
         <p>Histórico de lecturas de los sensores de los puestos: genera las llamadas a la API que guarda los valores.</p>
     </header>

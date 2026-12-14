@@ -18,7 +18,7 @@
 @endpush
 
 @section('content')
-    <header style="text-align: center; padding: 30px 0 10px;">
+    <header class="store-head">
         <h1>Práctica 4 · JavaScript básico (RMC)</h1>
         <p>Manejo básico del DOM: añadir texto, temporizadores y cambio de estilos.</p>
     </header>

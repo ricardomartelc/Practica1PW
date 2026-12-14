@@ -12,16 +12,15 @@
     </header>
 
     <section class="dash">
-        <section class="box">
-            <table class="lines">
-                <tr><th>Productor</th><th>Municipio</th></tr>
-                @foreach ($productores as $productor)
-                    <tr>
-                        <td><a href="{{ route('productores.show', $productor) }}">{{ $productor->nombre }}</a></td>
-                        <td>{{ $productor->municipio }}</td>
-                    </tr>
-                @endforeach
-            </table>
-        </section>
+        <div class="products">
+            @foreach ($productores as $productor)
+                <article class="card">
+                    <div class="card-body">
+                        <h3><a href="{{ route('productores.show', $productor) }}">{{ $productor->nombre }}</a></h3>
+                        <p class="origin">{{ $productor->municipio }}</p>
+                    </div>
+                </article>
+            @endforeach
+        </div>
     </section>
 @endsection

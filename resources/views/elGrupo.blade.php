@@ -11,28 +11,28 @@
     <!-- Menú de navegación superior -->
     @include('partials.header')
 
-    <section class="team" style="padding: 60px 20px; text-align: center;">
+    <section class="team">
         <span class="chapter-number">El equipo</span>
         <h2>Quiénes hacemos el proyecto</h2>
 
-        <div class="team-grid" style="display: flex; justify-content: center; gap: 30px; margin-top: 40px; flex-wrap: wrap;">
+        <div class="team-grid">
             
             <!-- Miembro 1 -->
-            <div class="team-member" style="background: #f4f1ea; padding: 20px; border-radius: 12px; width: 220px;">
+            <div class="team-member">
                 <p class="role">Miembro 01</p>
-                <a href="/paginaPersonal/Ricardo" style="font-weight: bold; font-size: 1.1rem;">Ricardo Martel</a>
+                <a href="/paginaPersonal/Ricardo">Ricardo Martel</a>
             </div>
 
             <!-- Miembro 2 -->
-            <div class="team-member" style="background: #f4f1ea; padding: 20px; border-radius: 12px; width: 220px;">
+            <div class="team-member">
                 <p class="role">Miembro 02</p>
-                <a href="/paginaPersonal/Rosalinda" style="font-weight: bold; font-size: 1.1rem;">Rosalinda</a>
+                <a href="/paginaPersonal/Rosalinda">Rosalinda</a>
             </div>
 
             <!-- Miembro 3 -->
-            <div class="team-member" style="background: #f4f1ea; padding: 20px; border-radius: 12px; width: 220px;">
+            <div class="team-member">
                 <p class="role">Miembro 03</p>
-                <a href="/paginaPersonal/Adrian" style="font-weight: bold; font-size: 1.1rem;">Adrián</a>
+                <a href="/paginaPersonal/Adrian">Adrián</a>
             </div>
 
         </div>

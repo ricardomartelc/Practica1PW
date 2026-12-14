@@ -16,7 +16,7 @@
 @endpush
 
 @section('content')
-    <header style="text-align: center; padding: 30px 0 10px;">
+    <header class="store-head">
         <h1>Práctica 4 · Resumen de los sensores (RCBA)</h1>
         <p>Dos gráficos de dona: estado de los sensores respecto a sus umbrales y su periodicidad.</p>
     </header>

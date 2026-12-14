@@ -19,7 +19,7 @@
             <p class="error-msg">Revisa el formulario: {{ $errors->first() }}</p>
         @endif
 
-        <section class="box">
+        <section class="box form-card">
             <form action="{{ route('gestion.update', [$vendedor, $producto]) }}" method="POST">
                 @csrf
                 @method('PUT')
